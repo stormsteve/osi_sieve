@@ -44,14 +44,16 @@ directly; only `100000` has a built-in self-check among these inputs.
 
 To check bitmap allocation near the memory limit in OSI ROM BASIC, set
 `MEMORY SIZE` to `8146` and run `prime_sieve_ROM_bit.bas` with `N=98608`.
-Expect `Found 9467 primes` and `Test PASSED`; `N=98609` should be rejected
-with the reported maximum of `98608`.
+Expect `Found 9467 primes`. This input has no built-in self-check, so compare
+the count directly. `N=98609` should be rejected with the reported maximum
+of `98608`.
 
 For the square-root boundary, run `prime_sieve_ROM_bit.bas` with `N=26568`,
 `26569`, and `26570`. Each input should report 2915 primes. `26569` is
 `163^2`; this case checks that a slightly low floating-point `SQR` result does
-not make the sieve stop before using 163 to mark its square. Compare the
-counts directly because only common inputs have built-in self-checks.
+not make the sieve stop before using 163 to mark its square. The program has a
+built-in self-check for `26569`, but not for `26568` or `26570`; compare the
+counts directly for those two inputs.
 
 If `BREAK` stops `prime_sieve_ROM_bit.bas`, its direct-memory bitmap may still
 be reserved. The saved high-water mark is set at line 8200, just before the

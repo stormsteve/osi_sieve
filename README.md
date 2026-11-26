@@ -13,11 +13,14 @@ Author: Steve Gale
 
 ## Quick start
 
-Load a `.bas` file into a compatible OSI BASIC environment and enter `RUN`.
+Before loading a listing over an existing program, enter `NEW` after saving
+anything you need. Then load the `.bas` file into a compatible OSI BASIC
+environment and enter `RUN`.
 Most optimized versions prompt for an upper bound `N`. For example, the
 segmented Disk BASIC program accepts `1000000` and should report 78,498 primes.
-The simple and Dave reference programs use `N=1000` in their source; edit that
-value before running them with a different bound.
+The simple and Dave reference programs use `N=1000` in their source. For a
+different bound, edit that value first. In `prime_sieve_dave.bas`, also change
+`DIM A%(1000)` to allocate through the new bound.
 
 ```text
 Find primes up to what number? 1000000

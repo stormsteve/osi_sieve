@@ -54,16 +54,23 @@ not make the sieve stop before using 163 to mark its square. Compare the
 counts directly because only common inputs have built-in self-checks.
 
 If `BREAK` stops `prime_sieve_ROM_bit.bas`, its direct-memory bitmap may still
-be reserved. At the BASIC prompt, before entering `RUN`, restore the saved
-high-water mark with:
+be reserved. The saved high-water mark is set at line 8200, just before the
+bitmap is allocated. At the BASIC prompt, check `HW` first:
+
+```basic
+PRINT HW
+```
+
+If `HW` is greater than zero and the program's variables and helper functions
+remain available, restore the saved pointer before entering `RUN`:
 
 ```basic
 POKE 134,FNH(HW):POKE 133,FNL(HW)
 ```
 
-The program's variables and helper functions remain available after `BREAK`.
-If they have been cleared or the command cannot be entered, reset the computer
-before running the program again.
+If `HW` is zero, or the variables and functions are unavailable, reset the
+computer before running the program again. Do not restore the pointer from an
+unset `HW` value.
 
 ## Segmented allocation and clearing
 

@@ -75,6 +75,13 @@ scale can take a long time on an emulator.
 Runtime output differs between programs. Timing is printed only by variants
 that can read a usable clock from the target system.
 
+The Disk BASIC timers read the hour, minute, and second clock bytes
+sequentially. If the minute changes between reads, the displayed elapsed time
+can be wrong. The midnight adjustment handles runs shorter than 24 hours, but
+the clock fields cannot account for one or more complete days. Treat these
+timings as approximate, especially for short runs near a minute boundary or
+runs lasting 24 hours or longer.
+
 ## Validation and performance
 
 The source includes self-checks for selected common inputs. Detailed expected
